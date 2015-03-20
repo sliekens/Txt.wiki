@@ -1,2 +1,2 @@
 # Guidelines
-[[Authoring Guidelines|Guidelines:-Authoring-Grammars]]
+[[Authoring Grammar Rules|Guidelines:-Authoring-Grammars]]
