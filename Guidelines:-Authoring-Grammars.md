@@ -132,4 +132,4 @@ These rules all match the same syntax. The difference is in what they represent.
 * Rule 3 Represents a choice of two elements.
 * Rule 4 represents a choice of two element sequences.
 
-Define rules in a way that closely match what is being represented.
+Define rules in a way that closely matches what is being represented.
