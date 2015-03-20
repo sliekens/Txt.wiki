@@ -40,9 +40,9 @@ IPv6address   =                             6( h16 ":" ) ls32
 Writing code for the `IPv6address` is difficult due to its size and complexity.
 * The first alternative is a sequence of two elements.
     * The first element in the sequence is a repetition of exactly 6 sequences of two elements.
-        * The first element in the sequence points to another rule
+        * The first element in the sequence is a non-terminal
         * The second element in the sequence is a terminal
-    * The second element in the sequence points to another rule
+    * The second element in the sequence is a non-terminal
 * The second alternative is a sequence of three elements
 * The third alternative is a sequence of four elements
 * and so on
