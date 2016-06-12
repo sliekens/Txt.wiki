@@ -159,6 +159,15 @@ protected override int PeekImpl()
     return text.Peek();
 }
 
+protected override int ReadImpl()
+{
+    if (pushback.Count != 0)
+    {
+        return pushback.Pop();
+    }
+    return text.Read();
+}
+
 protected override int ReadImpl(char[] buffer, int offset, int count)
 {
     var read = 0;
@@ -234,8 +243,13 @@ public class TextReaderAdapter : TextSource
 
     protected override int ReadImpl(char[] buffer, int offset, int count)
     {
-        // Reserved
-        throw new NotImplementedException();
+        var read = 0;
+        while ((pushback.Count != 0) && (read < count))
+        {
+            buffer[offset + read] = pushback.Pop();
+            read++;
+        }
+        return read + text.Read(buffer, offset + read, count - read);
     }
 
     protected override void UnreadImpl(char c)
