@@ -186,3 +186,68 @@ protected override void UnreadImpl(char[] buffer, int offset, int count)
 ```
 
 I used a reverse loop to push back characters in reverse order of how they were read.
+
+#### Result
+
+The result after putting all the pieces together.
+
+```C#
+public class TextReaderAdapter : TextSource
+{
+    private readonly Stack<char> pushback = new Stack<char>();
+
+    private readonly TextReader text;
+
+    public TextReaderAdapter(TextReader text)
+    {
+        this.text = text;
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            text.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    protected override int PeekImpl()
+    {
+        if (pushback.Count != 0)
+        {
+            return pushback.Peek();
+        }
+        return text.Peek();
+    }
+
+    protected override int ReadImpl()
+    {
+        if (pushback.Count != 0)
+        {
+            return pushback.Pop();
+        }
+        return text.Read();
+    }
+
+    protected override int ReadImpl(char[] buffer, int offset, int count)
+    {
+        // Reserved
+        throw new NotImplementedException();
+    }
+
+    protected override void UnreadImpl(char c)
+    {
+        pushback.Push(c);
+    }
+
+    protected override void UnreadImpl(char[] buffer, int offset, int count)
+    {
+        for (var i = offset + count - 1; i >= offset; i--)
+        {
+            pushback.Push(buffer[i]);
+        }
+    }
+}
+
+```
