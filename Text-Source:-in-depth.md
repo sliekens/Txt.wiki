@@ -124,12 +124,12 @@ protected override int ReadImpl()
 ```
 
 #### Read(char[], int, int)
-This method is reserved for future versions. I imagine it would be useful for buffering a larger chunk of text. It is not currently used.
+Add an implementation for the `Read(char[], int, int)` method by overriding `ReadImpl(char[], int, int)`.
 
 ```c#
 protected override int ReadImpl(char[] buffer, int offset, int count)
 {
-    throw new NotImplementedException();
+    return text.Read(buffer, offset, count);
 }
 ```
 
@@ -159,13 +159,15 @@ protected override int PeekImpl()
     return text.Peek();
 }
 
-protected override int ReadImpl()
+protected override int ReadImpl(char[] buffer, int offset, int count)
 {
-    if (pushback.Count != 0)
+    var read = 0;
+    while ((pushback.Count != 0) && (read < count))
     {
-        return pushback.Pop();
+        buffer[offset + read] = pushback.Pop();
+        read++;
     }
-    return text.Read();
+    return read + text.Read(buffer, offset + read, count - read);
 }
 ```
 
@@ -249,5 +251,4 @@ public class TextReaderAdapter : TextSource
         }
     }
 }
-
 ```
